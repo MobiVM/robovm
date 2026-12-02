@@ -41,6 +41,7 @@
         <configurationType implementation="org.robovm.idea.running.RoboVmIOSConfigurationType"/>
         <configurationType implementation="org.robovm.idea.running.RoboVmConsoleConfigurationType"/>
         <programRunner implementation="org.robovm.idea.running.RoboVmRunner"/>
+        <debuggerClassFilterProvider implementation="org.robovm.idea.debugger.RoboVmDebuggerClassFilterProvider"/>
         <projectTemplatesFactory implementation="org.robovm.idea.builder.RoboVmTemplatesFactory"/>
         <sdkType implementation="org.robovm.idea.sdk.RoboVmSdkType"/>
         <postStartupActivity implementation="org.robovm.idea.components.RoboVmProjectStartupActivity"/>
