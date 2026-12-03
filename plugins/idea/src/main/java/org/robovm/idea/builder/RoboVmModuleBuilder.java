@@ -28,9 +28,9 @@ import com.intellij.openapi.externalSystem.settings.AbstractExternalSystemSettin
 import com.intellij.openapi.externalSystem.util.ExternalSystemApiUtil;
 import com.intellij.openapi.externalSystem.util.ExternalSystemUtil;
 import com.intellij.openapi.fileEditor.FileDocumentManager;
+import com.intellij.openapi.module.JavaModuleType;
 import com.intellij.openapi.module.Module;
 import com.intellij.openapi.module.ModuleType;
-import com.intellij.openapi.module.StdModuleTypes;
 import com.intellij.openapi.options.ConfigurationException;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.roots.*;
@@ -62,10 +62,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /**
- * Creates all the files for a new project/module using the templater. See
- * https://android.googlesource.com/platform/tools/adt/idea/+/
- * 7ac63164a27e301d45d8640852a0bdaa6eabbad0/android/src/org/jetbrains/android/
- * newProject/AndroidModuleBuilder.java
+ * Creates all the files for a new project/module using the templater.
  */
 public class RoboVmModuleBuilder extends JavaModuleBuilder {
     public static final String ROBOVM_VERSION_PLACEHOLDER = "__robovmVersion__";
@@ -98,8 +95,8 @@ public class RoboVmModuleBuilder extends JavaModuleBuilder {
     }
 
     @Override
-    public ModuleType<JavaModuleBuilder> getModuleType() {
-        return StdModuleTypes.JAVA;
+    public ModuleType<?> getModuleType() {
+        return JavaModuleType.getModuleType();
     }
 
     @Override
@@ -147,7 +144,7 @@ public class RoboVmModuleBuilder extends JavaModuleBuilder {
         } else {
             applyTemplate(project, module, contentRootFile);
 
-            // attach facet so plugin can recognise it as RoboVM mdule
+            // attach facet so plugin can recognize it as RoboVM module
             attachFacet(module, RoboVmFacetConfiguration.BuildSystem.IntelliJ, contentRootFile.getPath());
 
             // fix path for project/module without build system

@@ -41,9 +41,6 @@ class RoboVmProjectStartupActivity: ProjectActivity {
             // show xcode dialog if applicable
             val setupService = service<RoboVmAppSetupService>()
             setupService.showXcodeSetupDialog()
-
-            // and configure debugger
-            setupService.setupDebugger()
         }
     }
 }

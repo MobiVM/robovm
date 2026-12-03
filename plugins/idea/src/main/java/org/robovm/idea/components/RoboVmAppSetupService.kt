@@ -14,12 +14,10 @@
  */
 package org.robovm.idea.components
 
-import com.intellij.debugger.settings.DebuggerSettings
 import com.intellij.ide.util.PropertiesComponent
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.EDT
 import com.intellij.openapi.components.Service
-import com.intellij.ui.classFilter.ClassFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.robovm.compiler.util.ToolchainUtil
@@ -33,7 +31,6 @@ import org.robovm.idea.components.setupwizard.XcodeSetupDialog
 class RoboVmAppSetupService {
     companion object {
         const val ROBOVM_HAS_SHOWN_NO_XCODE_WIZARD: String = "robovm.hasShownNoXcodeWizard"
-        const val ROBOVM_HAS_CONFIGURED_DEBUGGER: String = "robovm.hasConfiguredDebugger"
     }
 
     private fun isNotApplicable(): Boolean {
@@ -72,33 +69,5 @@ class RoboVmAppSetupService {
                 PropertiesComponent.getInstance().setValue(ROBOVM_HAS_SHOWN_NO_XCODE_WIZARD, "true")
             }
         }
-    }
-
-
-    /**
-     * Setups debugger to not step-into RoboVM related internal code (dalvik.*", "libcore.*)
-     * Setup is being done only once
-     */
-    suspend fun setupDebugger() {
-        if (PropertiesComponent.getInstance().getBoolean(ROBOVM_HAS_CONFIGURED_DEBUGGER, false)) return
-        PropertiesComponent.getInstance().setValue(ROBOVM_HAS_CONFIGURED_DEBUGGER, "true")
-
-        val robovmFilters = arrayOf("dalvik.*", "libcore.*")
-        val steppingFilters = DebuggerSettings.getInstance().steppingFilters
-        var modifiedFilters: MutableList<ClassFilter>? = null
-        for (rvmPattern in robovmFilters) {
-            val exists = steppingFilters.any {
-                val pattern = it.pattern
-                // if pattern is same or configured patter covers robovm ones, (e.g. java.* covers java.lang.*)
-                pattern == rvmPattern || (pattern.endsWith(".*") && rvmPattern.startsWith(pattern.take(pattern.length -1)))
-            }
-            if (exists) continue
-
-            // not configured, add to the end of existing filters
-            if (modifiedFilters == null) modifiedFilters = steppingFilters.toMutableList()
-            modifiedFilters.add(ClassFilter(rvmPattern))
-        }
-
-        if (modifiedFilters != null) DebuggerSettings.getInstance().steppingFilters = modifiedFilters.toTypedArray()
     }
 }

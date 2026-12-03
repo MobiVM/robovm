@@ -15,12 +15,12 @@ Not supported any more due removed `-extdir` in Java9+
 * Clone this repo https://github.com/JetBrains/intellij-community.git
 * Checkout the branch that corresponds to the respective IDEA version you installed, e.g. 139 for Idea 14.0.x, see http://www.jetbrains.org/pages/viewpage.action?pageId=983225
 * Open Intellij IDEA CE, setup the IDEA sdk pointing it at your IDEA installation. Add source path to root of repo cloned above. Also add following JARs to SDK from IDEA directory:
- - /Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven.jar
- - /Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven-server.jar
- - /Applications/IntelliJ IDEA.app/Contents/plugins/gradle-plugin/lib/gradle-plugin.jar
- - /Applications/IntelliJ IDEA.app/Contents/plugins/gradle-plugin/lib/gradle-api-?.?.jar
- - /Applications/IntelliJ IDEA.app/Contents/plugins/gradle-java-plugin/lib/gradle-java-plugin.jar
- - /Applications/IntelliJ IDEA.app/Contents/plugins/java/lib/modules/intellij.java.analysis.jar
+ - /Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/intellij.maven.jar
+ - /Applications/IntelliJ IDEA.app/Contents/plugins/maven-plugin/lib/maven-server.jar
+ - /Applications/IntelliJ IDEA.app/Contents/plugins/gradle-plugin/lib/intellij.gradle.jar
+ - /Applications/IntelliJ IDEA.app/Contents/plugins/gradle-plugin/lib/intellij.gradle.settings.jar
+ - /Applications/IntelliJ IDEA.app/Contents/plugins/gradle-plugin/lib/intellij.libraries.gradle.jar
+- /Applications/IntelliJ IDEA.app/Contents/plugins/java/lib/modules/intellij.java.analysis.jar
  - /Applications/IntelliJ IDEA.app/Contents/plugins/java/lib/modules/intellij.java.debugger.jar
  - /Applications/IntelliJ IDEA.app/Contents/plugins/java/lib/modules/intellij.java.debugger.impl.jar
  - /Applications/IntelliJ IDEA.app/Contents/plugins/java/lib/modules/intellij.java.execution.jar
