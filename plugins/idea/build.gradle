@@ -5,7 +5,7 @@ plugins {
 }
 
 ext {
-    roboVMVersion = '3.0.2-SNAPSHOT'
+    roboVMVersion = '3.0.2'
 }
 
 group 'com.mobidevelop.robovm'
